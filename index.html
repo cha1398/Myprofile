@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carina Obra Opong | Business & Systems Analyst</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#6b21a8', // text-purple-800
+                        secondary: '#9333ea', // text-purple-600
+                        accent: '#a855f7', // text-purple-500
+                        dark: '#1e1b4b', // text-indigo-950 (Darker purple for text)
+                        light: '#faf5ff', // text-fuchsia-50
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        
+        /* Fade In Animation classes */
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(20px);
+            visibility: hidden;
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+            will-change: opacity, visibility;
+        }
+        .fade-in-section.is-visible {
+            opacity: 1;
+            transform: none;
+            visibility: visible;
+        }
+
+        .timeline-dot {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background-color: #9333ea; /* Purple secondary */
+            border: 4px solid #e9d5ff; /* Purple 200 */
+            position: absolute;
+            left: -8px;
+            top: 24px;
+        }
+        .timeline-container {
+            border-left: 2px solid #e2e8f0;
+            padding-left: 24px;
+            position: relative;
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #a855f7; /* Accent purple on hover */
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-purple-200 selection:text-purple-900">
+
+    <nav class="fixed w-full z-50 bg-white/90 backdrop-blur-md shadow-sm transition-all duration-300 border-b border-slate-200" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="#home" class="font-bold text-2xl text-primary tracking-tight">MY PROFILE<span class="text-secondary"></span></a>
+                </div>
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-6 items-center">
+                    <a href="#about" class="text-slate-600 hover:text-primary font-medium transition">About</a>
+                    <a href="#skills" class="text-slate-600 hover:text-primary font-medium transition">Skills</a>
+                    <a href="#experience" class="text-slate-600 hover:text-primary font-medium transition">Experience</a>
+                    <a href="#ai-hub" class="text-secondary hover:text-primary font-semibold flex items-center gap-1.5 bg-purple-50 px-3 py-1.5 rounded-full border border-purple-200 transition"><i class="fas fa-wand-magic-sparkles"></i> AI Hub</a>
+                    <a href="#education" class="text-slate-600 hover:text-primary font-medium transition">Education</a>
+                    <a href="#certifications" class="text-slate-600 hover:text-primary font-medium transition">Certifications</a>
+                    <a href="#contact" class="px-4 py-2 rounded-full bg-primary text-white font-medium hover:bg-purple-800 transition shadow-md">Contact Me</a>
+                </div>
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-slate-600 hover:text-primary focus:outline-none">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 shadow-lg absolute w-full">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#about" class="block px-3 py-2 text-slate-700 hover:bg-slate-50 hover:text-primary font-medium rounded-md">About</a>
+                <a href="#skills" class="block px-3 py-2 text-slate-700 hover:bg-slate-50 hover:text-primary font-medium rounded-md">Skills</a>
+                <a href="#experience" class="block px-3 py-2 text-slate-700 hover:bg-slate-50 hover:text-primary font-medium rounded-md">Experience</a>
+                <a href="#education" class="block px-3 py-2 text-slate-700 hover:bg-slate-50 hover:text-primary font-medium rounded-md">Education</a>
+                <a href="#certifications" class="block px-3 py-2 text-slate-700 hover:bg-slate-50 hover:text-primary font-medium rounded-md">Certifications</a>
+                <a href="#contact" class="block px-3 py-2 text-primary font-bold">Contact Me</a>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home" class="pt-28 pb-20 md:pt-40 md:pb-28 bg-gradient-to-br from-white via-purple-50 to-purple-100 overflow-hidden relative">
+
+
+
+        <!-- Abstract Shapes -->
+        <div class="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 rounded-full bg-purple-200 opacity-50 blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 rounded-full bg-fuchsia-100 opacity-50 blur-3xl pointer-events-none"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 fade-in-section">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+
+          
+
+<!-- Hero Text Content -->
+
+                <div class="lg:col-span-7 text-center lg:text-left">
+
+
+   <!-- Transparent Photo Container -->
+                    <div class="mb-5 flex justify-center lg:justify-start">
+                        <div class="relative p-1.5 rounded-full bg-white/40 backdrop-blur-md border border-purple-200/80 shadow-md transition-all duration-300 hover:shadow-lg hover:border-purple-300 hover:scale-105">
+                            <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-full overflow-hidden bg-purple-50/60 backdrop-blur-sm border border-white flex items-center justify-center">
+                                <img src="personal photo.jpeg" 
+     class="w-full h-full object-cover object-top" 
+     alt="Personal Photo">
+
+                            </div>
+
+              </div>  </div>
+
+
+                 
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-dark tracking-tight mb-4">
+                        Carina <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent">Opong</span>
+                    </h1>
+                    <h2 class="text-lg sm:text-xl font-semibold text-purple-700 mb-6">
+                        Business & Systems Analyst
+                    </h2>
+                    <p class="text-base sm:text-lg text-slate-600 font-light leading-relaxed mb-8 max-w-2xl mx-auto lg:mx-0">
+                        Data-driven Business & Systems Analyst specializing in requirements gathering, process optimization, and bridging the gap between business needs and technical solutions.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                        
+                        <a href="#experience" class="px-8 py-3.5 rounded-full bg-white border border-slate-200 text-slate-700 font-medium text-base hover:bg-purple-50 hover:text-primary transition shadow-sm hover:shadow transform hover:-translate-y-0.5 flex items-center justify-center">
+                            View My Work
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Hero Highlights Card -->
+                <div class="lg:col-span-5">
+                    <div class="bg-white/80 backdrop-blur-md p-8 rounded-3xl border border-purple-100 shadow-xl relative">
+                        <div class="space-y-6">
+                            <div class="flex items-center space-x-4 border-b border-purple-100 pb-4">
+                                <div class="w-12 h-12 rounded-2xl bg-purple-100 text-primary flex items-center justify-center text-xl font-bold">
+                                    <i class="fas fa-chart-line"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-dark text-lg">Key Highlights</h3>
+                                    <p class="text-xs text-purple-600 font-medium">Proven Expertise & Results</p>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-4 text-center">
+                                <div class="p-4 rounded-2xl bg-purple-50/70 border border-purple-100">
+                                    <span class="block text-2xl font-extrabold text-primary">4.3+</span>
+                                    <span class="text-xs text-slate-600 font-medium">Years IT Experience</span>
+                                </div>
+                                <div class="p-4 rounded-2xl bg-purple-50/70 border border-purple-100">
+                                    <span class="block text-2xl font-extrabold text-primary">3.7+</span>
+                                    <span class="text-xs text-slate-600 font-medium">Years Finance Exp.</span>
+                                </div>
+                                <div class="p-4 rounded-2xl bg-purple-50/70 border border-purple-100">
+                                    <span class="block text-2xl font-extrabold text-primary">0</span>
+                                    <span class="text-xs text-slate-600 font-medium">On-Hold Tickets</span>
+                                </div>
+                                <div class="p-4 rounded-2xl bg-purple-50/70 border border-purple-100">
+                                    <span class="block text-2xl font-extrabold text-primary">100%</span>
+                                    <span class="text-xs text-slate-600 font-medium">On-Time Delivery</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 fade-in-section">
+                <!-- Main Summary -->
+                <div class="md:col-span-2 space-y-6">
+                  
+                 
+<div class="inline-flex items-center space-x-2 text-secondary mb-2 justify-center w-full">
+                    <span class="w-12 h-0.5 bg-secondary"></span>
+                    <h2 class="text-sm font-bold uppercase tracking-wider">About Me</h2>
+                    <span class="w-12 h-0.5 bg-secondary"></span>
+                </div>
+                    </div>
+                    <h3 class="text-3xl font-bold text-dark">Professional Summary</h3>
+                    <p class="text-lg text-slate-600 leading-relaxed">
+                        With over <strong class="text-slate-800">4.3 years of IT experience</strong> in systems analysis, prototyping, and process optimization, paired with <strong class="text-slate-800">3.7 years in Finance</strong>, I possess a unique dual perspective that drives effective business solutions.
+                    </p>
+                    <ul class="space-y-4 text-slate-600">
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-accent mt-1 mr-3"></i>
+                            <span>Skilled in translating complex business requirements into clear functional specifications for Finance, Marketing, and Logistics systems.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-accent mt-1 mr-3"></i>
+                            <span>Proficient in data validation, SQL, SAP HANA DB, and ITSM frameworks (ServiceNow).</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-accent mt-1 mr-3"></i>
+                            <span>Strong track record of maintaining zero on-hold tickets and ensuring on-time delivery in Agile environments.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Personal Info Card -->
+                <div class="bg-slate-50 p-8 rounded-2xl border border-slate-100 shadow-sm">
+                    <div class="flex items-center space-x-4 mb-6 border-b border-slate-200 pb-4">
+                        <div class="w-12 h-12 rounded-full bg-purple-100 flex items-center justify-center text-primary text-xl font-bold flex-shrink-0">
+                            <i class="fas fa-id-card"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-dark">Personal Details</h3>
+                            <p class="text-xs text-secondary font-medium">Cebu City / So. Leyte</p>
+                        </div>
+                    </div>
+                    <ul class="space-y-5">
+                        <li class="flex items-start">
+                            <div class="w-10 h-10 rounded-full bg-purple-100 flex items-center justify-center text-primary flex-shrink-0 mr-4">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <span class="block text-sm text-slate-500 font-medium">Email</span>
+                                <a href="mailto:carinaopong@gmail.com" class="text-slate-800 font-medium hover:text-primary transition break-all">carinaopong@gmail.com</a>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="w-10 h-10 rounded-full bg-purple-100 flex items-center justify-center text-primary flex-shrink-0 mr-4">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div>
+                                <span class="block text-sm text-slate-500 font-medium">Phone</span>
+                                <span class="text-slate-800 font-medium">+63 968 219 9379</span>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="w-10 h-10 rounded-full bg-purple-100 flex items-center justify-center text-primary flex-shrink-0 mr-4">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <span class="block text-sm text-slate-500 font-medium">Location</span>
+                                <span class="text-slate-800 font-medium">Cebu City / Southern Leyte, Philippines</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" class="py-20 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 fade-in-section">
+                <div class="inline-flex items-center space-x-2 text-secondary mb-2 justify-center w-full">
+                    <span class="w-12 h-0.5 bg-secondary"></span>
+                    <h2 class="text-sm font-bold uppercase tracking-wider">Expertise</h2>
+                    <span class="w-12 h-0.5 bg-secondary"></span>
+                </div>
+                <h2 class="text-3xl md:text-4xl font-bold text-dark mt-2">Core Competencies & Skills</h2>
+            </div>
+
+            <!-- Skills Categories Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-16 fade-in-section">
+                
+                <!-- Category 1 -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm hover:shadow-md transition border border-slate-100">
+                    <div class="w-12 h-12 rounded-xl bg-purple-50 flex items-center justify-center text-primary mb-6 text-xl">
+                        <i class="fas fa-project-diagram"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-dark mb-4">Systems Analysis</h3>
+                    <ul class="space-y-2 text-sm text-slate-600">
+                        <li><i class="fas fa-angle-right text-secondary mr-2"></i>Business & System Req.</li>
+                        <li><i class="fas fa-angle-right text-secondary mr-2"></i>Process Workflow Analysis</li>
+                        <li><i class="fas fa-angle-right text-secondary mr-2"></i>Requirements Traceability</li>
+                        <li><i class="fas fa-angle-right text-secondary mr-2"></i>Client Coordination</li>
+                    </ul>
+                </div>
+
+                <!-- Category 2 -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm hover:shadow-md transition border border-slate-100">
+                    <div class="w-12 h-12 rounded-xl bg-indigo-50 flex items-center justify-center text-indigo-600 mb-6 text-xl">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-dark mb-4">Data & Analytics</h3>
+                    <ul class="space-y-2 text-sm text-slate-600">
+                        <li><i class="fas fa-angle-right text-indigo-500 mr-2"></i>SQL Querying & Analysis</li>
+                        <li><i class="fas fa-angle-right text-indigo-500 mr-2"></i>SAP HANA DB</li>
+                        <li><i class="fas fa-angle-right text-indigo-500 mr-2"></i>Data Flow Mapping</li>
+                        <li><i class="fas fa-angle-right text-indigo-500 mr-2"></i>Data Quality Validation</li>
+                    </ul>
+                </div>
+
+                <!-- Category 3 -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm hover:shadow-md transition border border-slate-100">
+                    <div class="w-12 h-12 rounded-xl bg-sky-50 flex items-center justify-center text-sky-600 mb-6 text-xl">
+                        <i class="fas fa-tasks"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-dark mb-4">Project Management</h3>
+                    <ul class="space-y-2 text-sm text-slate-600">
+                        <li><i class="fas fa-angle-right text-sky-500 mr-2"></i>Agile / Scrum / SDLC</li>
+                        <li><i class="fas fa-angle-right text-sky-500 mr-2"></i>Sprint Planning</li>
+                        <li><i class="fas fa-angle-right text-sky-500 mr-2"></i>Quality & UAT Testing</li>
+                        <li><i class="fas fa-angle-right text-sky-500 mr-2"></i>Hypercare Support</li>
+                    </ul>
+                </div>
+
+                <!-- Category 4 -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm hover:shadow-md transition border border-slate-100">
+                    <div class="w-12 h-12 rounded-xl bg-teal-50 flex items-center justify-center text-teal-600 mb-6 text-xl">
+                        <i class="fas fa-pen-nib"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-dark mb-4">Design & Support</h3>
+                    <ul class="space-y-2 text-sm text-slate-600">
+                        <li><i class="fas fa-angle-right text-teal-500 mr-2"></i>Figma Prototyping</li>
+                        <li><i class="fas fa-angle-right text-teal-500 mr-2"></i>ServiceNow ITSM</li>
+                        <li><i class="fas fa-angle-right text-teal-500 mr-2"></i>Functional Specs (FSD)</li>
+                        <li><i class="fas fa-angle-right text-teal-500 mr-2"></i>Adobe PS & Illustrator</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Rated Skills (Bars) -->
+            <div class="bg-white p-8 md:p-10 rounded-2xl shadow-sm border border-slate-100 fade-in-section max-w-4xl mx-auto">
+                <h3 class="text-2xl font-bold text-dark mb-8 text-center">Skill Proficiency</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-6">
+                    <div>
+                        <div class="flex justify-between mb-1">
+                            <span class="text-sm font-medium text-slate-700">Requirement Gathering</span>
+                            <span class="text-sm font-medium text-primary">5/5</span>
+                        </div>
+                        <div class="w-full bg-slate-200 rounded-full h-2">
+                            <div class="bg-primary h-2 rounded-full" style="width: 100%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between mb-1">
+                            <span class="text-sm font-medium text-slate-700">Analytical & Problem-Solving</span>
+                            <span class="text-sm font-medium text-primary">5/5</span>
+                        </div>
+                        <div class="w-full bg-slate-200 rounded-full h-2">
+                            <div class="bg-primary h-2 rounded-full" style="width: 100%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between mb-1">
+                            <span class="text-sm font-medium text-slate-700">Communication Skills</span>
+                            <span class="text-sm font-medium text-primary">4/5</span>
+                        </div>
+                        <div class="w-full bg-slate-200 rounded-full h-2">
+                            <div class="bg-primary h-2 rounded-full" style="width: 80%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between mb-1">
+                            <span class="text-sm font-medium text-slate-700">Client/Stakeholder Engagement</span>
+                            <span class="text-sm font-medium text-primary">4/5</span>
+                        </div>
+                        <div class="w-full bg-slate-200 rounded-full h-2">
+                            <div class="bg-primary h-2 rounded-full" style="width: 80%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="experience" class="py-20 bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in-section">
+                <div class="inline-flex items-center space-x-2 text-secondary mb-2 justify-center w-full">
+                    <span class="w-12 h-0.5 bg-secondary"></span>
+                    <h2 class="text-sm font-bold uppercase tracking-wider">Career Journey</h2>
+                    <span class="w-12 h-0.5 bg-secondary"></span>
+                </div>
+                <h2 class="text-3xl md:text-4xl font-bold text-dark mt-2">Work Experience</h2>
+            </div>
+
+            <div class="space-y-12">
+                <div class="timeline-container fade-in-section relative">
+                    <div class="timeline-dot"></div>
+                    <div class="pl-6 pt-1 relative">
+                        <span class="inline-block py-1 px-3 rounded bg-purple-100 text-primary text-xs font-bold tracking-wide mb-2">Oct 2023 – Present (2 yrs & 10 mos)</span>
+                        <h3 class="text-xl font-bold text-dark">Associate Technical Specialist II - Systems Analyst</h3>
+                        <h4 class="text-lg font-medium text-secondary mb-4">Alliance Software, Inc. <span class="text-sm text-slate-500 font-normal ml-2"><i class="fas fa-map-marker-alt mr-1"></i>Cebu City</span></h4>
+                        <ul class="list-disc list-outside ml-4 text-slate-600 space-y-2 marker:text-slate-400">
+                            <li><strong>Project Monitoring:</strong> Track progress, timelines, and deliverables.</li>
+                            <li><strong>Requirements & Documentation:</strong> Gather business requirements, coordinate with clients/devs, and maintain comprehensive documentation.</li>
+                            <li><strong>Analysis:</strong> Conduct financial process assessments, identify gaps, and analyze system data/workflows.</li>
+                            <li><strong>Testing & Deployment:</strong> Present features, conduct UAT, support deployments, and provide post-deployment hypercare validation.</li>
+                            <li><strong>ITSM:</strong> Manage and monitor support/issue tickets via ServiceNow.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-container fade-in-section relative">
+                    <div class="timeline-dot bg-slate-300 border-slate-100"></div>
+                    <div class="pl-6 pt-1 relative">
+                        <span class="inline-block py-1 px-3 rounded bg-slate-100 text-slate-600 text-xs font-bold tracking-wide mb-2">May 2022 – Oct 2023 (1 yr 5 mos)</span>
+                        <h3 class="text-xl font-bold text-dark">Systems Solution's Officer / System's Analyst</h3>
+                        <h4 class="text-lg font-medium text-slate-600 mb-4">Matimco, Inc. <span class="text-sm text-slate-400 font-normal ml-2"><i class="fas fa-map-marker-alt mr-1"></i>Mandaue City, Cebu</span></h4>
+                        <ul class="list-disc list-outside ml-4 text-slate-600 space-y-2 marker:text-slate-400">
+                            <li><strong>Project Management:</strong> Coordinated project activities, deliverables, and clients.</li>
+                            <li><strong>Systems Analysis:</strong> Analyzed system requirements, functionality, and processes to design robust solutions.</li>
+                            <li><strong>Data Analysis:</strong> Investigated data to support business decisions.</li>
+                            <li><strong>Training & Testing:</strong> Conducted functional and user acceptance testing, provided user training and app support.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-container fade-in-section relative">
+                    <div class="timeline-dot bg-slate-300 border-slate-100"></div>
+                    <div class="pl-6 pt-1 relative">
+                        <span class="inline-block py-1 px-3 rounded bg-slate-100 text-slate-600 text-xs font-bold tracking-wide mb-2">Sept 2021 – March 2022 (7 mos)</span>
+                        <h3 class="text-xl font-bold text-dark">Part Time IT Instructor</h3>
+                        <h4 class="text-lg font-medium text-slate-600 mb-4">Southern Leyte State University (SLSU) <span class="text-sm text-slate-400 font-normal ml-2"><i class="fas fa-map-marker-alt mr-1"></i>Bontoc, Southern Leyte</span></h4>
+                        <ul class="list-disc list-outside ml-4 text-slate-600 space-y-2 marker:text-slate-400">
+                            <li><strong>Database Management:</strong> Taught database concepts and SQL fundamentals (MSSQL/MySQL).</li>
+                            <li><strong>Programming:</strong> Taught PHP and C# programming concepts and application development.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-container fade-in-section relative">
+                    <div class="timeline-dot bg-slate-300 border-slate-100"></div>
+                    <div class="pl-6 pt-1 relative">
+                        <span class="inline-block py-1 px-3 rounded bg-slate-100 text-slate-600 text-xs font-bold tracking-wide mb-2">Oct 2018 – May 2022 (3.7 yrs)</span>
+                        <h3 class="text-xl font-bold text-dark">Executive Secretary</h3>
+                        <h4 class="text-lg font-medium text-slate-600 mb-4">Bontoc Multi-purpose Cooperative <span class="text-sm text-slate-400 font-normal ml-2"><i class="fas fa-map-marker-alt mr-1"></i>Bontoc, Southern Leyte</span></h4>
+                        <ul class="list-disc list-outside ml-4 text-slate-600 space-y-2 marker:text-slate-400">
+                            <li><strong>Coordination:</strong> Served as liaison between management, directors, and business partners.</li>
+                            <li><strong>Documentation:</strong> Created/organized Board meeting minutes, memos, and reports.</li>
+                            <li><strong>Digital Mgt:</strong> Managed social media, website content, and created visual graphic designs.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="education" class="py-20 bg-slate-50 border-y border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+                <div class="fade-in-section">
+                    <div class="inline-flex items-center space-x-2 text-secondary mb-6">
+                        <i class="fas fa-graduation-cap text-2xl"></i>
+                        <h2 class="text-2xl font-bold text-dark">Education</h2>
+                    </div>
+                    <div class="space-y-6">
+                        <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition">
+                            <span class="text-sm text-secondary font-semibold">June 2014 - April 2018</span>
+                            <h3 class="text-lg font-bold text-dark mt-1">Bachelor of Science in Information Technology</h3>
+                            <p class="text-slate-600 font-medium">Major in Programming</p>
+                            <p class="text-sm text-slate-500 mt-2">Southern Leyte State University (SLSU)</p>
+                            <div class="mt-3 inline-block bg-yellow-100 text-yellow-800 text-xs px-2 py-1 rounded font-bold">
+                                <i class="fas fa-star mr-1"></i> Dean's Lister (2016-2018)
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="certifications" class="fade-in-section delay-100">
+                    <div class="inline-flex items-center space-x-2 text-secondary mb-6">
+                        <i class="fas fa-certificate text-2xl"></i>
+                        <h2 class="text-2xl font-bold text-dark">Certifications</h2>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="bg-white p-4 rounded-xl border border-slate-200 flex items-center justify-between">
+                            <div>
+                                <h3 class="font-bold text-dark text-sm">ITIL 4 Foundation</h3>
+                                <p class="text-xs text-slate-500">Alliance Software Inc. • Feb 2026</p>
+                            </div>
+                            <span class="text-xs bg-purple-100 text-purple-800 font-bold px-2 py-1 rounded">Verified</span>
+                        </div>
+                        <div class="bg-white p-4 rounded-xl border border-slate-200 flex items-center justify-between">
+                            <div>
+                                <h3 class="font-bold text-dark text-sm">Foundations of Leadership</h3>
+                                <p class="text-xs text-slate-500">Google / Coursera • Nov 2025</p>
+                            </div>
+                            <span class="text-xs bg-purple-100 text-purple-800 font-bold px-2 py-1 rounded">Verified</span>
+                        </div>
+                        <div class="bg-white p-4 rounded-xl border border-slate-200 flex items-center justify-between">
+                            <div>
+                                <h3 class="font-bold text-dark text-sm">Data Analytics Certificate</h3>
+                                <p class="text-xs text-slate-500">Google / Coursera • Apr 2024</p>
+                            </div>
+                            <span class="text-xs bg-purple-100 text-purple-800 font-bold px-2 py-1 rounded">Verified</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact" class="bg-dark text-slate-300 pt-20 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 mb-16">
+                <div>
+                    <a href="#home" class="font-bold text-3xl text-white tracking-tight mb-4 inline-block">COO<span class="text-secondary">.</span></a>
+                    <p class="text-sm text-slate-400 mb-6 leading-relaxed">
+                        Data-driven Business and Systems Analyst passionate about transforming complex requirements into seamless, optimized digital solutions.
+                    </p>
+                <div class="flex space-x-4">
+
+    <!-- Email -->
+ <a href="mailto:carinaopong@gmail.com"
+   target="_blank"
+   class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-primary text-white transition">
+    <i class="fas fa-envelope"></i>
+</a>
+
+    <!-- LinkedIn -->
+    <a href="https://www.linkedin.com/in/carina-opong-aba90020b?utm_source=share_via&utm_content=profile&utm_medium=member_ios"
+       target="_blank"
+       rel="noopener noreferrer"
+       class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-primary text-white transition">
+        <i class="fab fa-linkedin-in"></i>
+    </a>
+
+</div>
+                </div>
+                <div>
+                    <h3 class="text-white font-bold text-lg mb-6">Contact Information</h3>
+                    <ul class="space-y-4 text-sm">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt mt-1 mr-3 text-secondary"></i>
+                            <span>Cebu City / Southern Leyte,<br>Philippines</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone mr-3 text-secondary"></i>
+                            <span>+63 968 219 9379</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope mr-3 text-secondary"></i>
+                            <a href="mailto:carinaopong@gmail.com" class="hover:text-white transition">carinaopong@gmail.com</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-slate-800 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-xs text-slate-500">
+                    &copy; 2026 Carina Obra Opong. All rights reserved. Powered by Gemini API.
+                </p>
+                <div class="mt-4 md:mt-0">
+                    <a href="#home" class="text-xs text-slate-500 hover:text-white transition">Back to Top <i class="fas fa-arrow-up ml-1"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Mobile Menu Toggle
+            const btn = document.getElementById('mobile-menu-btn');
+            const menu = document.getElementById('mobile-menu');
+
+            btn.addEventListener('click', () => {
+                menu.classList.toggle('hidden');
+            });
+
+            menu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    menu.classList.add('hidden');
+                });
+            });
+
+            // Navbar shadow on scroll
+            const navbar = document.getElementById('navbar');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 10) {
+                    navbar.classList.add('shadow-md');
+                    navbar.classList.remove('shadow-sm');
+                } else {
+                    navbar.classList.add('shadow-sm');
+                    navbar.classList.remove('shadow-md');
+                }
+            });
+
+            // Intersection Observer for scroll animations
+            const faders = document.querySelectorAll('.fade-in-section');
+            const appearOptions = { threshold: 0.15, rootMargin: "0px 0px -50px 0px" };
+            const appearOnScroll = new IntersectionObserver(function(entries, observer) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, appearOptions);
+            faders.forEach(fader => appearOnScroll.observe(fader));
+
+            // ==========================================
+            // GEMINI API INTEGRATION LOGIC
+            // ==========================================
+
+            const CARINA_PROFILE_CONTEXT = `
+            You are Carina Obra Opong's AI Twin and Career Assistant on her professional portfolio website.
+            Here is her background data:
+            - Name: Carina Obra Opong
+            - Title: Business & Systems Analyst
+            - Current Role: Associate Technical Specialist II - Systems Analyst at Alliance Software, Inc. (Oct 2023 – Present, over 2.8 years). Handles project monitoring, requirement gathering, functional specs, SQL/SAP HANA DB analysis, UAT testing, ServiceNow ITSM ticketing (0 on-hold tickets, 100% on-time delivery).
+            - Past IT Role: Systems Solution's Officer / System's Analyst at Matimco, Inc. (May 2022 – Oct 2023, 1 yr 5 mos).
+            - Teaching: Part Time IT Instructor at Southern Leyte State University (SLSU) teaching databases, SQL, PHP, C#.
+            - Finance / Secretary Experience: Executive Secretary at Bontoc Multi-purpose Cooperative (3.7 years). Brings a unique dual perspective of finance and IT.
+            - Education: BS Information Technology (Major in Programming) from Southern Leyte State University (Dean's Lister 2016-2018).
+            - Certifications: ITIL 4 Foundation (Feb 2026), Foundations of Leadership (Google, Nov 2025), Data Analytics (Google, Apr 2024).
+            - Locations: Cebu City / Southern Leyte, Philippines. Email: carinaopong@gmail.com, Phone: +63 968 219 9379.
+            Be polite, professional, concise, and helpful to recruiters or visitors inquiring about her qualifications.
+            `;
+
+            const apiKey = ""; // Provided at runtime in Canvas environment
+
+            // Helper for exponential backoff fetch
+            async function callGeminiAPI(payload, retryCount = 0) {
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+                try {
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    if (!response.ok) {
+                        if (response.status === 429 && retryCount < 3) {
+                            const delay = Math.pow(2, retryCount) * 1000;
+                            await new Promise(res => setTimeout(res, delay));
+                            return callGeminiAPI(payload, retryCount + 1);
+                        }
+                        throw new Error(`API error: ${response.status}`);
+                    }
+                    const result = await response.json();
+                    return result.candidates?.[0]?.content?.parts?.[0]?.text || "No response generated.";
+                } catch (error) {
+                    console.error("Gemini API Error:", error);
+                    return "Sorry, I encountered an error connecting to the Gemini API. Please try again later.";
+                }
+            }
+
+            // 1. Chatbot Feature
+            const chatMessages = document.getElementById('chat-messages');
+            const chatForm = document.getElementById('chat-form');
+            const chatInput = document.getElementById('chat-input');
+            let chatHistory = [];
+
+            chatForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const userText = chatInput.value.trim();
+                if (!userText) return;
+
+                // Append user message
+                chatMessages.innerHTML += `
+                    <div class="flex justify-end">
+                        <div class="bg-primary text-white p-3 rounded-2xl rounded-tr-sm max-w-[85%]">
+                            ${escapeHtml(userText)}
+                        </div>
+                    </div>
+                `;
+                chatInput.value = '';
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+
+                // Append loading bubble
+                const loadingId = 'loading-' + Date.now();
+                chatMessages.innerHTML += `
+                    <div id="${loadingId}" class="flex justify-start">
+                        <div class="bg-slate-200 text-slate-700 p-3 rounded-2xl rounded-tl-sm text-xs italic">
+                            Carina's AI is thinking...
+                        </div>
+                    </div>
+                `;
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+
+                chatHistory.push({ role: "user", parts: [{ text: userText }] });
+
+                const payload = {
+                    contents: chatHistory,
+                    systemInstruction: { parts: [{ text: CARINA_PROFILE_CONTEXT }] }
+                };
+
+                const aiResponseText = await callGeminiAPI(payload);
+
+                // Remove loading bubble
+                document.getElementById(loadingId)?.remove();
+
+                chatHistory.push({ role: "model", parts: [{ text: aiResponseText }] });
+
+                // Append AI message
+                chatMessages.innerHTML += `
+                    <div class="flex justify-start">
+                        <div class="bg-purple-100 text-purple-950 p-3 rounded-2xl rounded-tl-sm max-w-[85%]">
+                            ${escapeHtml(aiResponseText)}
+                        </div>
+                    </div>
+                `;
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            });
+
+            // 2. Custom Summary Generator
+            const generateSummaryBtn = document.getElementById('generate-summary-btn');
+            const targetRoleInput = document.getElementById('target-role-input');
+            const summaryOutputContainer = document.getElementById('summary-output-container');
+
+            generateSummaryBtn.addEventListener('click', async () => {
+                const targetRole = targetRoleInput.value.trim() || "Business & Systems Analyst";
+                summaryOutputContainer.innerHTML = `<div class="text-center text-slate-500 italic py-6"><i class="fas fa-spinner fa-spin mr-2"></i> Generating customized executive summary for ${escapeHtml(targetRole)}...</div>`;
+
+                const prompt = `Based on Carina Obra Opong's profile, write a compelling, professional 3-sentence executive summary tailored specifically for a target role of "${targetRole}". Focus on her strengths in systems analysis, requirements gathering, and dual IT/Finance background.`;
+
+                const payload = {
+                    contents: [{ role: "user", parts: [{ text: prompt }] }],
+                    systemInstruction: { parts: [{ text: CARINA_PROFILE_CONTEXT }] }
+                };
+
+                const resultText = await callGeminiAPI(payload);
+                summaryOutputContainer.innerHTML = `
+                    <div class="p-3 bg-indigo-50/70 border border-indigo-100 rounded-xl text-slate-800 leading-relaxed">
+                        <p class="font-semibold text-indigo-900 mb-1 text-xs uppercase"><i class="fas fa-sparkles mr-1"></i> Tailored for: ${escapeHtml(targetRole)}</p>
+                        <p>${escapeHtml(resultText)}</p>
+                    </div>
+                `;
+            });
+
+            // 3. Job Match Analyzer
+            const analyzeJdBtn = document.getElementById('analyze-jd-btn');
+            const jdInput = document.getElementById('jd-input');
+            const jdOutputContainer = document.getElementById('jd-output-container');
+
+            analyzeJdBtn.addEventListener('click', async () => {
+                const jdText = jdInput.value.trim();
+                if (!jdText) {
+                    jdOutputContainer.innerHTML = `<p class="text-red-500 italic text-center">Please paste a job description first.</p>`;
+                    return;
+                }
+
+                jdOutputContainer.innerHTML = `<div class="text-center text-slate-500 italic py-6"><i class="fas fa-spinner fa-spin mr-2"></i> Analyzing match against Carina's profile...</div>`;
+
+                const prompt = `Analyze how well Carina Opong's resume fits the following Job Description. Provide a match score percentage (out of 100%), 3 key matching strengths, and any potential skill gaps.\n\nJob Description:\n${jdText}`;
+
+                const payload = {
+                    contents: [{ role: "user", parts: [{ text: prompt }] }],
+                    systemInstruction: { parts: [{ text: CARINA_PROFILE_CONTEXT }] }
+                };
+
+                const analysisResult = await callGeminiAPI(payload);
+                jdOutputContainer.innerHTML = `
+                    <div class="p-3 bg-teal-50/70 border border-teal-100 rounded-xl text-slate-800 leading-relaxed space-y-2">
+                        <p class="font-bold text-teal-900 text-xs uppercase"><i class="fas fa-check-circle mr-1"></i> AI Job Fit Analysis</p>
+                        <div class="whitespace-pre-line">${escapeHtml(analysisResult)}</div>
+                    </div>
+                `;
+            });
+
+            function escapeHtml(text) {
+                const map = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' };
+                return text.replace(/[&<>"']/g, function(m) { return map[m]; });
+            }
+        });
+    </script>
+</body>
+</html>
